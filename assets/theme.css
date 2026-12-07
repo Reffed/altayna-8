@@ -1,0 +1,196 @@
+/* Алтайна · «Ночь» v2 — тема на переменных поверх style.css.
+   Тон задаётся классом: .tone-dark / .tone-light / .tone-dawn (на body или на секции).
+   Вложенный тон перекрывает внешний — так делаются «светлые» и «ночные» острова. */
+:root, .tone-dark, .hero, .footer, .demo-bar {
+  --night: #0B1028; --night-2: #121A3A; --night-3: #1A2450;
+  --gold: #E9C46A; --gold-soft: #F3E3B5; --moon: #FFF6DA;
+  --ink: #C9D2EA; --ink-dim: #8E9AC0; --line: rgba(255,255,255,.12);
+  --glass: rgba(255,255,255,.07); --glass-h: rgba(255,255,255,.15);
+  --btn: #E9C46A; --btn-fg: #0B1028; --btn-h: #FFF6DA; --btn-h-fg: #0B1028; --btn-glow: rgba(233,196,106,.45);
+  --hdr: rgba(11,16,40,.85);
+  --lines-bg: #121A3A; --berries-bg: radial-gradient(70% 90% at 50% 100%, #1F2C66 0%, #0B1028 70%);
+  --soon-bg: linear-gradient(135deg, #2A1640, #1A1438); --soon-h: #F2B8D9;
+  --buy-bg: linear-gradient(120deg, #102A4A, #1D1A4A 60%, #2A1640);
+  --award: rgba(233,196,106,.12); --note: rgba(233,196,106,.1);
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+  --map-1: #1C2A5A; --map-2: #182452; --map-3: #141D44; --map-edge: #34427A; --map-peak: #3A4A86; --map-town: #8E9AC0;
+  --dust: #FFE9A8;
+  --head: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Manrope', system-ui, sans-serif;
+}
+:root { --page: #0B1028; }
+.tone-dark { color: var(--ink); }
+.tone-light, html.day body {
+  --night: #F7F3EA; --night-2: #FFFFFF; --night-3: #EEF0F8;
+  --gold: #9C7220; --gold-soft: #1C2650; --moon: #1C2650;
+  --ink: #4A5170; --ink-dim: #767D99; --line: rgba(28,38,80,.12);
+  --glass: #FFFFFF; --glass-h: #F1ECDD;
+  --btn: #1C2650; --btn-fg: #FFF6DA; --btn-h: #E9C46A; --btn-h-fg: #1C2650; --btn-glow: rgba(233,196,106,.7);
+  --hdr: rgba(247,243,234,.9);
+  --lines-bg: linear-gradient(180deg, #EEF1F9, #F4F1EA);
+  --berries-bg: radial-gradient(70% 90% at 50% 100%, #FFF1CF 0%, #F7F3EA 70%);
+  --soon-bg: linear-gradient(135deg, #FBE9F2, #F4E6FA); --soon-h: #A3437A;
+  --buy-bg: linear-gradient(120deg, #E3ECF9, #EFE8F8 60%, #FBEAF0);
+  --award: #FFF4D8; --note: #FFF4D8;
+  --shadow: 0 30px 60px -30px rgba(28,38,80,.35);
+  --map-1: #EEF3E2; --map-2: #E3ECEA; --map-3: #DCE4F3; --map-edge: #C9D3E6; --map-peak: #B5C1E0; --map-town: #5A6488;
+  --dust: #E9B949;
+  color: var(--ink);
+}
+body.tone-light, html.day body { --page: #F7F3EA; }
+/* рассветный тон: светлый текст на розово-сиреневом небе */
+.tone-dawn {
+  --night-2: rgba(40,22,70,.42); --night-3: rgba(40,22,70,.55);
+  --gold: #FFD58A; --gold-soft: #FFF3E0; --moon: #FFF8EC;
+  --ink: #FBE9F0; --ink-dim: #F1CFE0; --line: rgba(255,255,255,.28);
+  --glass: rgba(255,255,255,.16); --glass-h: rgba(255,255,255,.26);
+  --berries-bg: none; color: var(--ink);
+}
+.tone-dawn h2, .tone-dawn .eyebrow, .tone-dawn p { text-shadow: 0 2px 18px rgba(60,20,70,.45); }
+
+body { background: var(--page); color: var(--ink); }
+h1, h2, h3 { color: var(--gold-soft); font-weight: 500; }
+h1 { font-size: clamp(2.8rem, 7vw, 6rem); font-style: italic; letter-spacing: -.01em; }
+h2 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); }
+.eyebrow { color: var(--gold); }
+.sub-h { color: var(--gold-soft); }
+.demo-bar { background: #070B1E; color: var(--ink-dim); }
+.header.solid { background: var(--hdr); border-bottom-color: var(--line); color: var(--gold-soft); }
+.header.float .bar { background: rgba(11,16,40,.35); border-color: rgba(255,255,255,.14); }
+.logo .lg-b { display: none; }
+.tone-light .header.solid .logo .lg-w, html.day .header.solid .logo .lg-w { display: none; }
+.tone-light .header.solid .logo .lg-b, html.day .header.solid .logo .lg-b { display: block; }
+.pill { background: var(--glass); color: var(--gold-soft); border: 1px solid var(--line); }
+.pill .count { background: var(--btn); color: var(--btn-fg); }
+.btn { background: var(--btn); color: var(--btn-fg); }
+.btn:hover { background: var(--btn-h); color: var(--btn-h-fg); box-shadow: 0 0 30px var(--btn-glow); }
+.btn.ghost { background: var(--glass); color: var(--gold-soft); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--glass-h); }
+.btn.blue { background: transparent; color: var(--gold-soft); border: 1px solid currentColor; }
+.btn.blue:hover { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.btn .arr { background: var(--gold); color: var(--night); }
+.nav { color: inherit; }
+@media (max-width: 960px) { .nav { background: #121A3A; color: #F3E3B5; } .tone-light .header.solid .nav, html.day .header.solid .nav { background: #fff; color: #1C2650; } }
+
+/* hero */
+.hero { min-height: clamp(680px, 100svh, 960px); }
+.hero .bg { background: url(../img/photo/night-range.webp) center 70% / cover; filter: saturate(1.1); }
+.hero .bg::after { background: linear-gradient(180deg, rgba(8,12,34,.92) 0%, rgba(8,12,34,.55) 38%, rgba(8,12,34,.25) 62%, rgba(11,16,40,1) 100%); }
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.aurora { position: absolute; z-index: 1; left: -10%; right: -10%; top: 4%; height: 50%; pointer-events: none;
+  background: radial-gradient(40% 60% at 30% 50%, rgba(91,224,190,.28), transparent 70%), radial-gradient(35% 55% at 65% 40%, rgba(150,110,255,.25), transparent 70%);
+  filter: blur(30px); will-change: transform; animation: aurora 14s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translateX(-4%) skewX(-6deg); opacity: .7; } to { transform: translateX(5%) skewX(6deg); opacity: 1; } }
+.moon { position: absolute; z-index: 1; right: 12%; top: 20%; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #FFFDF2, #F3E3B5 55%, #D9C083); box-shadow: 0 0 60px 20px rgba(243,227,181,.35), 0 0 160px 60px rgba(243,227,181,.12); transition: all 1s; }
+.hero h1 { color: var(--moon); max-width: 13ch; }
+.hero .eyebrow { color: var(--gold); }
+.rotator { color: var(--gold); border-bottom-color: rgba(233,196,106,.5); }
+.hero .front svg path:first-child { fill: #121A3A; opacity: .6; }
+.hero .front svg path:last-child { fill: var(--page); }
+.scroll-hint { border-color: rgba(255,246,218,.6); }
+
+/* сетки: колонка не растягивается от содержимого (карусели внутри) */
+.line-view > *, .story > *, .map-wrap > *, .soon > *, .buy-grid > *, .product > *, .two-col > *, .grid > *, .levels > * { min-width: 0; }
+.line-info .track { max-width: 100%; }
+
+/* блоки */
+.key { background: var(--glass); border-color: var(--line); }
+.key b { color: var(--gold-soft); }
+.story .stone img { filter: drop-shadow(0 0 50px rgba(233,196,106,.18)) drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+
+.panorama { position: relative; min-height: clamp(420px, 70vh, 640px); display: grid; place-items: center; text-align: center; overflow: hidden; }
+.panorama .pbg { position: absolute; inset: 0; background: url(../img/photo/kucherla-sunset.webp) center / cover; }
+.panorama .pbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--page) 0%, rgba(11,16,40,.3) 26%, rgba(11,16,40,.42) 74%, var(--page) 100%); }
+.panorama blockquote { position: relative; margin: 0; padding: 0 24px; max-width: 900px; font-family: var(--head); font-style: italic; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.25; color: #FFF6DA; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+.panorama cite { display: block; margin-top: 18px; font: 600 .8rem var(--body); letter-spacing: .2em; text-transform: uppercase; color: #E9C46A; font-style: normal; }
+.photo-credit { position: absolute; right: 16px; bottom: 12px; font-size: .7rem; color: rgba(255,255,255,.6); z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+
+.lines { background: var(--lines-bg); border: 1px solid var(--line); }
+.tab { background: var(--glass); }
+.tab.on { color: #fff; box-shadow: 0 0 24px color-mix(in srgb, var(--c) 60%, transparent); }
+.line-info h3 { color: var(--c); }
+.ingr div { background: var(--glass); }
+.ingr b { color: var(--gold-soft); }
+.line-photo { box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+
+.card { background: var(--night-2); border-color: var(--line); }
+.card:hover { box-shadow: 0 0 0 1px var(--c), 0 20px 50px -20px var(--c); }
+.card .title, .price { color: var(--gold-soft); }
+.card .vol { color: var(--ink-dim); }
+.add { background: var(--btn); color: var(--btn-fg); }
+.add:hover { background: var(--btn-h); color: var(--btn-h-fg); }
+.car-btn { background: var(--glass); color: var(--gold-soft); border-color: var(--line); }
+.car-btn:hover { background: var(--glass-h); }
+.track { scrollbar-color: var(--line) transparent; }
+
+.berries { background: var(--berries-bg); color: var(--ink); }
+.berries .eyebrow { color: var(--gold); }
+.berries h2 { color: var(--gold-soft); }
+.berry { color: var(--gold-soft); position: relative; z-index: 2; }
+.berry img { filter: drop-shadow(0 0 22px rgba(233,196,106,.35)); }
+.berry.on img { filter: drop-shadow(0 0 36px rgba(255,236,170,.85)); }
+.berry-text { background: var(--glass); border: 1px solid var(--line); color: var(--ink); position: relative; z-index: 2; }
+.tone-dawn .berry-text { background: rgba(40,20,70,.35); }
+
+.soon { background: var(--soon-bg); border: 1px solid var(--line); }
+.soon h2 { color: var(--soon-h) !important; }
+.soon .eyebrow { color: var(--soon-h) !important; }
+.soon .chip { background: var(--glass); color: var(--ink); border-color: var(--line); }
+.thanks { color: var(--gold); font-weight: 600; }
+
+.map { background: var(--night-2); border-color: var(--line); }
+.pin text { fill: var(--gold-soft); stroke: var(--night-2); }
+.place-card { background: var(--night-2); border-color: var(--line); }
+
+.post .cover { box-shadow: 0 0 0 1px var(--line); }
+.post .rub { color: var(--gold); }
+.post .meta { color: var(--ink-dim); }
+.article .lead { color: var(--gold-soft); font-style: italic; }
+.video { background: linear-gradient(135deg, #1A2450, #2A1640); border: 1px solid var(--line); color: #F3E3B5; }
+
+.level { background: var(--night-2); border-color: var(--line); }
+.level .pct { color: var(--gold); }
+.level.l2 { background: var(--night-3); }
+.level.l3 { background: linear-gradient(135deg, #3A2A6E, #1F2C66); color: #C9D2EA; }
+.level.l3 h3 { color: #FFF6DA; }
+.level.l3 .pct { color: #E9C46A; }
+
+.buy { background: var(--buy-bg); border: 1px solid var(--line); color: var(--ink); }
+.buy h2 { color: var(--gold-soft); }
+.shops span { background: var(--glass); color: var(--gold-soft); border: 1px solid var(--line); }
+.award { background: var(--award); color: var(--gold-soft); }
+
+.panel { background: var(--night-2); border-color: var(--line); }
+input, select { background: var(--page); color: var(--gold-soft); border-color: var(--line); }
+.tone-light input, .tone-light select, html.day input, html.day select { background: #FBF9F4; }
+label { color: var(--gold-soft); }
+.note { background: var(--note); }
+.sum.total { color: var(--gold-soft); }
+.li img { background: var(--night-3); }
+.li a[style] { color: var(--gold-soft) !important; }
+.panel a[style*="blue-deep"] { color: var(--gold-soft) !important; }
+.bonus-card { background: linear-gradient(135deg, #3A2A6E, #1F2C66 60%, #12385A); color: #fff; }
+.chip { background: var(--glass); color: var(--ink); border-color: var(--line); }
+button.chip { color: var(--gold-soft); }
+button.chip.on { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.qty { background: var(--night-2); border-color: var(--line); }
+.qty button { color: var(--gold-soft); }
+.product .gallery { box-shadow: 0 0 0 1px var(--line); }
+.link-btn, .crumbs { color: var(--ink-dim); }
+
+.footer { background: #070B1E; color: var(--ink-dim); }
+.footer::before { filter: brightness(.55); }
+.footer .bottom { border-top-color: var(--line); }
+.toast { background: var(--btn); color: var(--btn-fg); }
+
+@media (max-width: 560px) {
+  #tab table { display: block; overflow-x: auto; white-space: nowrap; font-size: .85rem; }
+  #tab th, #tab td { padding: 8px 10px 8px 0; }
+  .moon { width: 64px; height: 64px; right: 8%; top: 16%; }
+}
+
+/* плашка-уведомление: на телефоне текст в 3–4 строки, и сдвига на 140px не хватало — край торчал снизу */
+.toast { bottom: calc(20px + env(safe-area-inset-bottom)); left: 16px; right: 16px; margin: 0 auto; width: fit-content; max-width: 560px; text-align: center; border-radius: 22px;
+  transform: translateY(calc(100% + 60px)); opacity: 0; visibility: hidden; transition: transform .35s, opacity .35s, visibility 0s .35s; }
+.toast.show { transform: none; opacity: 1; visibility: visible; transition: transform .35s, opacity .35s; }

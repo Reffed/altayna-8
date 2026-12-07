@@ -1,0 +1,76 @@
+/* Вариант 8 «Сказание кайчи»: ночь у очага, красный войлок и золото, сказ поёт кайчи под топшур */
+:root, .tone-dark, .hero, .footer {
+  --night: #130F1C; --night-2: #1D1727; --night-3: #282034;
+  --gold: #E0A84A; --gold-soft: #F3E4C4; --moon: #FCF2DC;
+  --ink: #DCCFBE; --ink-dim: #A8977F; --line: rgba(243,228,196,.13);
+  --glass: rgba(243,228,196,.06); --glass-h: rgba(243,228,196,.13);
+  --btn: #C4412F; --btn-fg: #FCF2DC; --btn-h: #E0A84A; --btn-h-fg: #130F1C; --btn-glow: rgba(224,168,74,.45);
+  --hdr: rgba(19,15,28,.88);
+  --lines-bg: linear-gradient(180deg, #1D1727, #171220);
+  --berries-bg: radial-gradient(70% 90% at 50% 100%, #3B1D22 0%, #130F1C 70%);
+  --soon-bg: linear-gradient(135deg, #3A1A26, #22162E); --soon-h: #F2B39A;
+  --buy-bg: linear-gradient(120deg, #2A1A22, #1D1727 55%, #2B2016);
+  --award: rgba(224,168,74,.12); --note: rgba(224,168,74,.1);
+  --map-1: #2A2033; --map-2: #241B2D; --map-3: #1E1726; --map-edge: #4A3A52; --map-peak: #5A4660; --map-town: #A8977F;
+  --dust: #F0B54A; --orn: #E0A84A;
+  --head: 'Philosopher', Georgia, serif;
+}
+:root { --page: #130F1C; }
+h1, h2, h3 { font-weight: 700; letter-spacing: 0; }
+h1 { font-style: normal; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.header.float .bar { background: rgba(19,15,28,.4); }
+@media (max-width: 960px) { .nav { background: #1D1727; color: #F3E4C4; } }
+/* войлочная фактура на тёмном фоне */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .7 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+
+/* первый экран */
+.hero8 .bg { background: url(../img/photo/belukha-akkem.webp) center 35% / cover; filter: saturate(.85) brightness(.8); }
+.hero8 .bg::after { background: linear-gradient(180deg, rgba(19,15,28,.94) 0%, rgba(30,14,26,.62) 40%, rgba(40,16,22,.45) 64%, #130F1C 100%); }
+.hero8 h1 { color: var(--moon); max-width: none; font-size: clamp(3rem, 8vw, 6.6rem); text-shadow: 0 6px 40px rgba(0,0,0,.5); }
+.hero8 h1::after { content: ''; display: block; width: min(420px, 80%); height: 30px; margin-top: 10px; background: var(--gold);
+  -webkit-mask: var(--orn-mask) left center / 60px 30px repeat-x; mask: var(--orn-mask) left center / 60px 30px repeat-x; }
+.tale-lines { max-width: 40ch; font-family: var(--head); font-style: italic; font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.45; color: #F3E4C4; margin: 18px 0 6px; }
+.tale-lines span { opacity: 0; display: inline; animation: tl 1.2s ease forwards; }
+.tale-lines span:nth-child(2) { animation-delay: 1.3s; } .tale-lines span:nth-child(3) { animation-delay: 2.6s; }
+@keyframes tl { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+.hero8 .lead { font-size: 1.02rem; opacity: .9; }
+.hero8 .rotator { color: var(--gold); }
+
+/* струны топшура */
+.topshuur { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.topshuur .str { fill: none; stroke: #F3D79A; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(240,181,74,.9)); opacity: .8; }
+.topshuur .str.s2 { stroke-width: 2.2; }
+.topshuur .str.hit { opacity: 1; stroke: #FFF3D1; }
+.string-ui { position: absolute; z-index: 4; right: 6%; bottom: 210px; display: flex; gap: 10px; align-items: center; font-size: .85rem; color: rgba(243,228,196,.8); letter-spacing: .04em; }
+.string-hint { animation: hint 3.2s ease-in-out infinite; }
+.snd { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(19,15,28,.5); cursor: pointer; font-size: .95rem; line-height: 1; }
+.snd.off { opacity: .55; }
+@media (max-width: 760px) { .string-ui { left: 20px; right: auto; bottom: calc(23% + 6px); } }
+.hero8 .scroll-hint { display: none; }
+.hero8 { cursor: default; }
+
+/* сказы — свиток в золотой рамке */
+.tale-front, .tale-back { background: var(--night-2); border: 1px solid var(--line); }
+.tale-front { border-radius: 26px 26px 0 0; border-bottom: 0; padding-bottom: 8px; position: relative; }
+.tale-back { border-radius: 0 0 26px 26px; border-top: 0; padding-top: 4px; }
+.tale-turn { display: none; }
+.tale-front::before { content: ''; position: absolute; top: 12px; right: 14px; width: 60px; height: 30px; background: var(--c); opacity: .55;
+  -webkit-mask: var(--orn-mask) center / 60px 30px no-repeat; mask: var(--orn-mask) center / 60px 30px no-repeat; }
+.tale { transition: transform .4s; }
+.tale:hover { transform: translateY(-6px); }
+.tale:hover .tale-front, .tale:hover .tale-back { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.tale-in { display: flex; flex-direction: column; }
+.tale-back { flex: 1; }
+.tales h2 { color: var(--gold-soft); }
+
+/* звезда в корзину — золотая монетка-«алтын» */
+.fly-star { clip-path: none; border-radius: 50%; width: 18px; height: 18px; background: radial-gradient(circle at 35% 35%, #FFF1C2, #E0A84A 60%, #A66F1E); }
+.panorama .pbg { background-image: url(../img/photo/kucherla-mist.webp); }
+.panorama .pbg::after { background: linear-gradient(180deg, var(--page) 0%, rgba(30,14,26,.35) 26%, rgba(30,14,26,.5) 74%, var(--page) 100%); }
+.level.l3 { background: linear-gradient(135deg, #5A2230, #2A1A33); }
+.bonus-card { background: linear-gradient(135deg, #5A2230, #2A1A33 60%, #3A2A16); }
+.video { background: linear-gradient(135deg, #2A1A33, #3B1D22); }
+.footer { background: #0C0912; }
+.soon .yogurt { filter: hue-rotate(-20deg); }
